@@ -17,7 +17,7 @@ such as:
 • PlutoSDR (Analog Devices ADALM-PLUTO)
 • FCD / Funcube Dongle
 
-**Python Source code available, if you whant to use please download in the releases directory the ftp_upload.zip file, and unzip exe file in the same directory to upload your data to www.rmob.org**
+**Python Source code available, if you want to use please download in the releases directory the ftp_upload.zip file, and unzip exe file in the same directory to upload your data to www.rmob.org**
 
 This documentation does not cover the installation of your SDR hardware; we assume it is
 already installed and has been tested using another software.
