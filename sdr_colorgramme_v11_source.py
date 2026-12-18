@@ -20,6 +20,7 @@ import pyqtgraph.exporters
 
 from PIL import Image, ImageDraw, ImageFont
 
+# Pierre Terrier 2026 - no copyleft or copyright I don't care 
 
 def get_base_path():
     """Returns the reference folder, whether running as a Python script or a PyInstaller executable."""
