@@ -258,7 +258,7 @@ class SDRApp(QtWidgets.QMainWindow):
         self.observer_btn.clicked.connect(self.open_observer_dialog)
         controls_layout.addWidget(self.observer_btn)
 
-        self.help_btn = QtWidgets.QPushButton("?")
+        self.help_btn = QPushButton("?")
         self.help_btn.setFixedWidth(30)
         self.help_btn.setToolTip("Open documentation (Help)")
         self.help_btn.clicked.connect(self.open_help_doc)
@@ -1246,7 +1246,8 @@ class SDRApp(QtWidgets.QMainWindow):
         return obs_data
 
     def generate_complete_rmob_lines(self, year, month, matrix):
-        month_abbr_3letters = calendar.month_abbr[month].lower()
+        months_abbr = ["", "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        month_abbr_3letters = months_abbr[month] if 1 <= month <= 12 else calendar.month_abbr[month].lower()
         _, nb_days = calendar.monthrange(year, month)
         
         final_lines = []
@@ -1293,7 +1294,7 @@ class SDRApp(QtWidgets.QMainWindow):
         preamp = d.get("PRE-AMPLIFIER", "no")
         receiver = d.get("RECEIVER", "SDR")
         remarks = d.get("REMARKS", "")
-        e_key = d.get("E", "}l{{`l{'y`l{{lIndh`e'jfd")
+        e_key = d.get("E", "")
         
         final_lines.append(f"[Observer]{first_name} {name}\n")
         final_lines.append(f"[Country]{country}\n")
@@ -1491,6 +1492,10 @@ class SDRApp(QtWidgets.QMainWindow):
         current_hour = current_dt.hour
         
         if current_hour != self.last_reset_hour:
+            prev_dt = datetime.fromtimestamp(current_dt.timestamp() - 3600, tz=timezone.utc)
+            self.verify_and_save_periodic_rmob(prev_dt.year, prev_dt.month, prev_dt.day, prev_dt.hour)
+            self.search_max()
+            self.draw_chart()
             self.meteor_count = 0
             self.meteor_count_display.setText("0")
             self.last_reset_hour = current_hour
